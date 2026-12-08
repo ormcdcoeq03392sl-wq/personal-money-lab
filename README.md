@@ -1,20 +1,30 @@
-# Personal Money Lab v3.0 — Market Intelligence
+# Personal Money Lab v3.1 — Market Intelligence
 
-## 更新
-既存 personal-money-lab リポジトリ直下に更新用ZIP内の index.html、terminal.js、intelligence.css、intelligence.js、README.md をアップロード（同名上書き）。他のファイルは削除しない。GitHub Pages の設定や URL は変更不要。強制再読み込み。全ファイル版は新規構築またはバックアップ用。
+## 更新方法
+既存 personal-money-lab リポジトリの直下へ更新用ZIPの中身9ファイルをすべてアップロード（同名は上書き）。既存のフォルダ・ファイルは削除しない。GitHub Pagesの設定・URLは変更不要。初回更新後は強制再読み込み。全ファイル版は新規公開・バックアップ用。APIキーはGitHubに登録しない。
 
-## 使い方
-- ホーム: 市場開閉予定、手入力指数、ウォッチリスト、登録資産、ニュース概要。
-- マーケット: 旧v2.2.1のTwelve Data米国株取得を維持。IRBANK日本株、CSV、J-Quants遅延参考データにも対応。チャートは独自SVG。日本株のTradingViewは外部リンクのみ。
-- データ接続: Twelve Data既存キー、日本株取得元をIRBANKに設定し本人のAPIキーを入力。Finnhubキーはニュース・米国基本財務指標・米国決算日程用。IRBANK/Finnhubキーはメモリのみ。Twelve Data/J-Quantsは旧版の任意保存設定（平文localStorage）を維持。共有端末では保存しない。個人の分析用に各自の契約範囲で使う。キーを公開リポジトリに入れない。
-- 企業分析: 日本株の年次業績、年次PER/PBR/ROE/EPS/DPS/配当利回り。米国株の基本指標はFinnhub。会計期間、会計基準、連結範囲が異なる場合がある。現時点の株価で計算した指標ではない。欠測はダッシュ表示。
-- 比較: 保存済み日足の共通日を基準100で比較（未調整終値、配当・為替未考慮）。スクリーナー/ヒートマップは登録銘柄のみ。全市場スクリーニングではない。
-- ニュース: Finnhub市場/米国企業/ウォッチリスト最大5件のニュースをボタンで取得。見出し、媒体、日時、元記事へのリンク。検索、ブックマーク対応。国内ニュースは公式・ニュースサイトへのリンク。記事本文転載、翻訳、自動配信はなし。
-- カレンダー: Finnhub米国決算日程、公式経済指標カレンダーへのリンク、個人イベント手入力。日本株決算や経済指標の自動取り込みは未実装。
-- ポートフォリオ: 保有株数と取得総額（円）を自分で登録。保存価格・USD/JPYで評価。未取得/J-Quants参考値は評価対象外。スナップショットは任意記録、実口座連携・自動履歴なし。以前の仮想口座とは別の保存キー。取引・NISA・配当の旧データは保持、投資ツールから旧画面にアクセス可能。
+## 新機能
+- ホーム：主要指数をボタンで取得（Twelve Data N225/IXIC/TOPIX、TOPIXはJ-Quantsキーがあれば遅延日足）。APIプラン・銘柄識別情報・CORSに依存。取得不可の場合は保存値を維持し、ETF代用なし。手入力も維持。世界銀行WDIの日本・米国の年次GDP成長率・CPI上昇率・ILO推計失業率（直近10年の利用可能な値）。速報・月次データではない。
+- マーケット：既存の米国株取得、IRBANK日本株、CSV、J-Quants遅延参考データ、独自SVGチャートを維持。RSI14（Wilder）、MACD12/26/9（EMA初期値は先頭終値）、Signal、MACD差分値、BB20（母標準偏差×2）を追加。BBは別グラフ。表示範囲の最終足を基準とし、十分な履歴がないと未表示。日足・未調整価格。
+- ニュース：Finnhub既存機能に加え、日本銀行・財務省・金融庁のRSS見出しとリンクをブラウザから直接取得（利用者の操作時）。CORS等で失敗する場合は公式RSSへのリンクとXMLファイル読込。記事本文・翻訳なし。RSS取得元の利用条件に従う。
+- スクリーナー：既存ウォッチリスト検索に加え、IRBANK /screening で日本株の収録範囲を配当利回り・ROE・業種で検索（100件/ページ）。配当利回り順上位50件も別画面。日本株のみ・契約範囲依存。指標の基準日を表示。
+- ウォッチリスト：IRBANK騰落上位100・下位100のサンプルを業種別単純平均で可視化。全銘柄や時価総額加重業種指数ではない。価格アラートは取得済み価格の閾値判定（ページ内バッジと一覧のみ、バックグラウンド通知なし、保存値の日付を表示）。J-Quants遅延値は判定外。
+- 資産管理：個人入力データをJSONに出力・復元（ウォッチリスト、実保有資産、資産記録、イベント、アラート、旧仮想口座等）。APIキー・独立した株価/財務キャッシュ・ニュースデータは含めない。資産評価履歴等には取得データからの派生値が含まれるため個人用に保持。復元は対象項目上書き。自分のバックアップのみ使用。
+- PWA：manifest、アイコン、service worker、基本画面のオフラインフォールバック、スマホ下部ナビ。オンライン時はネットワーク優先。オフラインでAPIデータ取得や旧ツールページ利用は保証しない。iPhone Safariの共有→ホーム画面に追加。iPhone実機・service worker実配信は未検証。
 
-## データの制約
-IRBANK: https://docs.irbank.net/ — 個人分析用、再配布禁止。日足取得は契約・CORSに依存。無料枠の端末内目安200件/日（他の端末/アプリの利用分を含まない）。Finnhub: https://finnhub.io/docs/api — 個人利用、無料範囲はプラン依存。Twelve Dataも各自の利用規約に従う。取得数値・見出しを公開リポジトリに含めない。第三者への再配布は禁止または契約で制限。GitHub Pagesは公開サイトであり、データはブラウザ内処理・保存。アカウント同期なし。
+## 既存機能・API設定
+Twelve Dataの既存キーを利用。IRBANK/Finnhubキーはメモリのみ（再読み込み時に再入力）。Twelve Data/J-Quantsは任意保存設定（平文localStorage）を維持、共有端末では保存しない。同一オリジンの他ページからアクセスされ得る。各自の契約範囲で個人的な分析に使い、取得データを再配布しない。実保有資産は手入力、口座連携なし。旧仮想取引・NISAは投資ツールに残る。日米の取引時間は予定表に基づく判定。既存データ保存キーを維持。
 
-## テスト
-Chromiumテスト用ページにHTML/CSS/JSを読み込み、APIおよびlocalStorageを模擬して確認。日米7銘柄更新、IRBANK日足描画、財務指標/グラフ、ニュース取得/保存、実保有資産評価/記録、決算予定、ページ切替、画面幅320/390/768/1024/1366px。実際の公開URL・API通信・CORS・iPhone Safariは未検証。株価自動取得の成功を保証しない。
+## 参照仕様
+- https://docs.irbank.net/reference/screening/screen-securities
+- https://docs.irbank.net/reference/rankings/get-ranking
+- https://docs.irbank.net/guides/data-usage-terms
+- https://jpx-jquants.com/en/spec/idx-bars-daily-topix
+- https://twelvedata.com/indices
+- https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries
+- https://www.boj.or.jp/rss/whatsnew.xml
+- https://www.mof.go.jp/about_mof/rss/index.html
+- https://www.fsa.go.jp/kouhou/rss.html
+
+## テスト・制約
+ChromiumのテストページでHTML/CSS/JSを直接ロードし、localStorageとAPI応答を模擬。RSI上昇系列、BB表示切替、RSS XML読込、年次経済指標・指数・市場横断スクリーニング・業種サンプル・配当ランキング・アラート登録、画面幅320/390/768/1024/1440で確認。JavaScript構文チェック済み。実ネットワーク経由のブラウザ起動は環境制限で不可、API通信・RSS CORS・公開ページ・iPhone実機・PWAインストール・復元のエンドツーエンドは未検証。無料プランで全指数の取得が可能とは限らない。
